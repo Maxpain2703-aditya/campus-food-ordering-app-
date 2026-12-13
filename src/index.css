@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #FFB693;
+  --color-on-primary: #561F00;
+  --color-primary-container: #FF7A2F;
+  --color-on-primary-container: #1A0800;
+  --color-secondary: #7BD0FF;
+  --color-on-secondary: #00354A;
+  --color-secondary-container: #38BDF8;
+  --color-on-secondary-container: #002333;
+  --color-tertiary: #65D3FF;
+  --color-on-tertiary: #003546;
+  --color-background: #0F0D16;
+  --color-on-background: #F2EEF8;
+  --color-surface: #14121B;
+  --color-surface-dim: #0F0D16;
+  --color-surface-bright: #3B3842;
+  --color-surface-container-lowest: #0F0D16;
+  --color-surface-container-low: #1C1A24;
+  --color-surface-container: #211E28;
+  --color-surface-container-high: #2B2933;
+  --color-surface-container-highest: #36333E;
+  --color-on-surface: #F2EEF8;
+  --color-on-surface-variant: #A8A4BA;
+  --color-outline: #79758B;
+  --color-outline-variant: #322F3D;
+  --color-success: #34D399;
+  --color-on-success: #00291B;
+  --color-warning: #FBBF24;
+  --color-on-warning: #2B1D00;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+  --color-scrim: #000000;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  --radius-sm: 8px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0F0D16;
+}
+::-webkit-scrollbar-thumb {
+  background: #322F3D;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4B4759;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

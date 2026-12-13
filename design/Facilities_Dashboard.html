@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Facilities &amp; Water Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0803c4e83b712e32===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB693',
+        'on-primary': '#561F00',
+        'primary-container': '#FF7A2F',
+        'on-primary-container': '#1A0800',
+        'secondary': '#7BD0FF',
+        'on-secondary': '#00354A',
+        'secondary-container': '#38BDF8',
+        'on-secondary-container': '#002333',
+        'tertiary': '#65D3FF',
+        'on-tertiary': '#003546',
+        'background': '#0F0D16',
+        'on-background': '#F2EEF8',
+        'surface': '#14121B',
+        'surface-dim': '#0F0D16',
+        'surface-bright': '#3B3842',
+        'surface-container-lowest': '#0F0D16',
+        'surface-container-low': '#1C1A24',
+        'surface-container': '#211E28',
+        'surface-container-high': '#2B2933',
+        'surface-container-highest': '#36333E',
+        'on-surface': '#F2EEF8',
+        'on-surface-variant': '#A8A4BA',
+        'outline': '#79758B',
+        'outline-variant': '#322F3D',
+        'success': '#34D399',
+        'on-success': '#00291B',
+        'warning': '#FBBF24',
+        'on-warning': '#2B1D00',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen">
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Persistent Left Admin Sidebar -->
+    <aside class="w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant p-gutter-xl flex flex-col justify-between flex-shrink-0">
+      <div class="flex flex-col gap-section">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLaArqMdf1UrTobZosZ6WrkiuJtfOeToetkTDVFn3DiZLEI1R7cN4S4FQfM30tDoo2lywSi9i5nKiPtQocaMkA9hyi3daSijoNUblOXt81wc7egSnoccJhwThNrvb1G6lV0KIObKP9Qw6_aj43SIcqCnsJzS6L1jl6oZ9HGJhQrruHrfCYDkZGALTL_2AcqxxakXX8F2HHdnNMqVZliVf6WbvFrtC1VnflV3G8q0iO389fXdwOz01P" alt="NEXORA logo" class="w-10 h-10 rounded-md object-cover border border-outline-variant" data-stitch-original-src="f2ac1ca30fe4ce12===../../images/nexora_logo_v2.jpg">
+          <div>
+            <span class="font-headline text-title-lg text-on-surface block leading-none">NEXORA Ops</span>
+            <span class="text-label-sm text-on-surface-variant">TIU Smart Campus</span>
+          </div>
+        </div>
+
+        <nav aria-label="Dashboard navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../canteen-dashboard/CanteenDashboard.html" class="flex items-center gap-gutter-md px-gutter-lg py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant</span>
+            <span>Canteen Live</span>
+          </a>
+          <a href="../facilities-dashboard/FacilitiesDashboard.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-lg py-3 rounded-lg bg-secondary-container text-on-secondary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">water_drop</span>
+            <span>Facilities &amp; Water</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-md px-gutter-lg py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">report_problem</span>
+            <span>Student Reports</span>
+          </a>
+          <a href="#maintenance" class="flex items-center gap-gutter-md px-gutter-lg py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">engineering</span>
+            <span>Maintenance Log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-secondary font-headline text-label-lg">FM</div>
+        <div>
+          <span class="font-title text-label-lg text-on-surface block">Facilities Desk</span>
+          <span class="text-label-sm text-secondary">15 Dispensers Monitored</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 p-section flex flex-col gap-section overflow-x-hidden">
+
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-lg">
+        <div>
+          <p class="text-label-lg text-secondary">Techno India University • Hydration &amp; Maintenance</p>
+          <h1 class="font-headline text-headline-lg text-on-surface">Facilities &amp; Water Grid</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="px-gutter-lg py-2 rounded-full bg-surface-container border border-outline-variant text-label-lg text-success tabular-nums">93.3% Uptime</span>
+          <button type="button" class="px-gutter-lg py-2 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg">Dispatch Technician</button>
+        </div>
+      </header>
+
+      <!-- KPI Strip -->
+      <section class="grid grid-cols-4 gap-gutter-lg">
+        <div class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg">
+          <span class="text-label-sm text-on-surface-variant">Operational Dispensers</span>
+          <p class="font-headline text-display-lg text-secondary tabular-nums mt-1">14/15</p>
+          <span class="text-label-sm text-success">Across 4 active buildings</span>
+        </div>
+        <div class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg">
+          <span class="text-label-sm text-on-surface-variant">Offline / Maintenance</span>
+          <p class="font-headline text-display-lg text-error tabular-nums mt-1">1</p>
+          <span class="text-label-sm text-on-surface-variant">DN-20 Floor 3 (Filter)</span>
+        </div>
+        <div class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg">
+          <span class="text-label-sm text-on-surface-variant">Open Student Reports</span>
+          <p class="font-headline text-display-lg text-warning tabular-nums mt-1">3</p>
+          <span class="text-label-sm text-on-surface-variant">2 low pressure • 1 warm</span>
+        </div>
+        <div class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg">
+          <span class="text-label-sm text-on-surface-variant">Avg Resolution Time</span>
+          <p class="font-headline text-display-lg text-on-surface tabular-nums mt-1">22m</p>
+          <span class="text-label-sm text-success">Within 30m SLA</span>
+        </div>
+      </section>
+
+      <!-- 12-Col Main Grid: Building-Wise Water Locations (8 cols) + Student Reports & Resolution (4 cols) -->
+      <section class="grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Building-Wise Dispenser Status -->
+        <div class="col-span-8 rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Building-Wise Water Locations</h2>
+            <span class="text-label-sm text-on-surface-variant">Live sensor telemetry</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant text-label-sm text-on-surface-variant">
+                  <th class="pb-3 font-label">Building &amp; Floor</th>
+                  <th class="pb-3 font-label">Landmark</th>
+                  <th class="pb-3 font-label">Temp</th>
+                  <th class="pb-3 font-label">Filter</th>
+                  <th class="pb-3 font-label text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant text-body-md">
+                <tr>
+                  <td class="py-4 font-title text-on-surface">EM-4 • Floor 2</td>
+                  <td class="py-4 text-on-surface-variant">Beside Lab 204</td>
+                  <td class="py-4 text-secondary">Chilled (11°C)</td>
+                  <td class="py-4 text-on-surface tabular-nums">92%</td>
+                  <td class="py-4 text-right"><span class="px-gutter-md py-1 rounded-full bg-surface-container-high text-success text-label-sm">Operational</span></td>
+                </tr>
+                <tr>
+                  <td class="py-4 font-title text-on-surface">Main Campus • Ground</td>
+                  <td class="py-4 text-on-surface-variant">Central Courtyard</td>
+                  <td class="py-4 text-secondary">Chilled (12°C)</td>
+                  <td class="py-4 text-on-surface tabular-nums">88%</td>
+                  <td class="py-4 text-right"><span class="px-gutter-md py-1 rounded-full bg-surface-container-high text-success text-label-sm">Operational</span></td>
+                </tr>
+                <tr>
+                  <td class="py-4 font-title text-on-surface">DN-20 • Floor 3</td>
+                  <td class="py-4 text-on-surface-variant">Library Corridor</td>
+                  <td class="py-4 text-on-surface-variant">Ambient</td>
+                  <td class="py-4 text-error tabular-nums">14%</td>
+                  <td class="py-4 text-right"><span class="px-gutter-md py-1 rounded-full bg-error-container text-on-error-container text-label-sm">Maintenance</span></td>
+                </tr>
+                <tr>
+                  <td class="py-4 font-title text-on-surface">Godrej Genesis • Floor 1</td>
+                  <td class="py-4 text-on-surface-variant">Smart Pickup Lobby</td>
+                  <td class="py-4 text-secondary">Chilled (12°C)</td>
+                  <td class="py-4 text-on-surface tabular-nums">95%</td>
+                  <td class="py-4 text-right"><span class="px-gutter-md py-1 rounded-full bg-surface-container-high text-success text-label-sm">Operational</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Student Reports & Issue Resolution Tracking -->
+        <div class="col-span-4 rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface">Student Reports</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-warning text-label-sm tabular-nums">3 Open</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-label-lg text-on-surface">DN-20 Floor 3</span>
+                <span class="text-label-sm text-error">In Progress</span>
+              </div>
+              <p class="text-body-md text-on-surface-variant">Filter warning light blinking; slow flow reported by 4 students.</p>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-label-sm text-on-surface-variant">Tech: R. Das</span>
+                <button type="button" class="px-gutter-md py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label">Mark Resolved</button>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-label-lg text-on-surface">Main Campus • Floor 2</span>
+                <span class="text-label-sm text-warning">Queued</span>
+              </div>
+              <p class="text-body-md text-on-surface-variant">Water not chilled during peak 11 AM break.</p>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-label-sm text-on-surface-variant">12m ago</span>
+                <button type="button" class="px-gutter-md py-1 rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-on-surface">Assign Tech</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

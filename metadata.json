@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA — TIU Smart Campus",
+  "description": "Smart campus dining, hydration locator, Rush Mode break planner, QR shelf pickup, and campus operations command for Techno India University.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Food Ordering</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0803c4e83b712e32===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB693',
+        'on-primary': '#561F00',
+        'primary-container': '#FF7A2F',
+        'on-primary-container': '#1A0800',
+        'secondary': '#7BD0FF',
+        'on-secondary': '#00354A',
+        'secondary-container': '#38BDF8',
+        'on-secondary-container': '#002333',
+        'tertiary': '#65D3FF',
+        'on-tertiary': '#003546',
+        'background': '#0F0D16',
+        'on-background': '#F2EEF8',
+        'surface': '#14121B',
+        'surface-dim': '#0F0D16',
+        'surface-bright': '#3B3842',
+        'surface-container-lowest': '#0F0D16',
+        'surface-container-low': '#1C1A24',
+        'surface-container': '#211E28',
+        'surface-container-high': '#2B2933',
+        'surface-container-highest': '#36333E',
+        'on-surface': '#F2EEF8',
+        'on-surface-variant': '#A8A4BA',
+        'outline': '#79758B',
+        'outline-variant': '#322F3D',
+        'success': '#34D399',
+        'on-success': '#00291B',
+        'warning': '#FBBF24',
+        'on-warning': '#2B1D00',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen">
+  <div class="max-w-[390px] mx-auto min-h-screen bg-surface pb-32 relative overflow-x-hidden">
+
+    <!-- Top Header Shell -->
+    <header class="px-page-margin pt-5 pb-4 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLaArqMdf1UrTobZosZ6WrkiuJtfOeToetkTDVFn3DiZLEI1R7cN4S4FQfM30tDoo2lywSi9i5nKiPtQocaMkA9hyi3daSijoNUblOXt81wc7egSnoccJhwThNrvb1G6lV0KIObKP9Qw6_aj43SIcqCnsJzS6L1jl6oZ9HGJhQrruHrfCYDkZGALTL_2AcqxxakXX8F2HHdnNMqVZliVf6WbvFrtC1VnflV3G8q0iO389fXdwOz01P" alt="NEXORA logo" class="w-9 h-9 rounded-md object-cover border border-outline-variant" data-stitch-original-src="f2ac1ca30fe4ce12===../../images/nexora_logo_v2.jpg">
+        <div>
+          <span class="font-headline text-title-lg tracking-tight text-on-surface block leading-none">NEXORA</span>
+          <span class="text-label-sm text-on-surface-variant">TIU Smart Campus</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface">
+          <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">location_on</span>
+          <span class="text-label-sm">Main Campus</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBN8wvFvppCipHieaoc1FJwVUB4v8mgMxVARZ2Ipbe5yln_k__RC3N_dDrFfaIeqRzXQs8dcBRLK7JWEAB9gMh6HwftrfOiYEpvUgDQ9H3A4SM5oqy8jRG9PkPYjPPeSlfpJODMWEjVv-yNYgmNOo7yaRv3ukEOp66uG1srf9wiO_nGhr-erX67F5ccppfbIb9LifOr8FlmT40O2b3KiE7ByuMk9YisDSeH8o7i_MhGZzNZnClJ" alt="Aditya" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="62d20ed4cb572b66===../../images/avatar_aditya.jpg">
+      </div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-section">
+
+      <!-- Title & Search -->
+      <section class="flex flex-col gap-gutter-md pt-1">
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-label-lg text-primary tracking-wide">Skip the queue</p>
+            <h1 class="font-headline text-display-lg-mobile text-on-surface tracking-tight">Campus Dining</h1>
+          </div>
+          <span class="px-gutter-md py-1 rounded-full bg-surface-container-high border border-outline-variant text-label-sm text-success">3 Canteens Live</span>
+        </div>
+
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" aria-hidden="true">search</span>
+          <input type="search" aria-label="Search campus food" placeholder="Search rolls, rice, momos, canteens..." class="w-full pl-11 pr-4 py-3 rounded-full bg-surface-container border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+        </div>
+
+        <!-- Category Chips -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+          <button type="button" aria-pressed="true" class="px-gutter-lg py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap shadow-[0_6px_16px_-4px_rgba(255,122,47,0.45)]">All Items</button>
+          <button type="button" aria-pressed="false" class="px-gutter-lg py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm whitespace-nowrap">Quick Bites</button>
+          <button type="button" aria-pressed="false" class="px-gutter-lg py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm whitespace-nowrap">Rolls</button>
+          <button type="button" aria-pressed="false" class="px-gutter-lg py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm whitespace-nowrap">Fried Rice</button>
+          <button type="button" aria-pressed="false" class="px-gutter-lg py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm whitespace-nowrap">Drinks</button>
+        </div>
+      </section>
+
+      <!-- Featured Hero Dish -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-sm text-on-surface">Chef&#39;s Spotlight</h2>
+        <article class="rounded-xl bg-surface-container border border-outline-variant overflow-hidden shadow-[0_24px_48px_-14px_rgba(0,0,0,0.8)]">
+          <div class="relative h-56">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4QicRxkYSoSNEgZEU40UHqQDvDKIJV9rbzNJXawVS456A02B6I-HiKRQD1IrVFQaxkKzjCcS_oF-DzdnHErS8_8Zv32MjaXD6-pdnLyYIEwsoSQKlJ9WUwI_AndFpwWDlatSqVkkuOdeyLaw_9iNuYEdGS6zQ7lUQbOpbZ8n9oTSVfDMZasvX-rj9MWK0omSAvV6qftcF_7lAO4yqTiC-eV9QWrAxxzVGXDltssoQauJ0_9ascJ6H4dbj" alt="Kolkata Chicken Roll" class="w-full h-full object-cover" data-stitch-original-src="35e99fc084e10e4e===../../images/food_chicken_roll.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/30 to-transparent"></div>
+            <div class="absolute top-3.5 left-3.5 flex items-center gap-gutter-xs">
+              <span class="px-gutter-md py-1 rounded-full bg-surface-container-lowest/85 backdrop-blur-md text-primary text-label-sm border border-outline-variant">4.9 ★</span>
+              <span class="px-gutter-md py-1 rounded-full bg-surface-container-lowest/85 backdrop-blur-md text-on-surface text-label-sm border border-outline-variant">6m prep</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+              <div>
+                <p class="text-label-sm text-primary">Main Campus Canteen</p>
+                <h3 class="font-headline text-headline-md text-on-surface">Kolkata Chicken Roll</h3>
+              </div>
+              <span class="px-gutter-lg py-1.5 rounded-full bg-primary-container text-on-primary-container font-headline text-title-md tabular-nums shadow-[0_6px_18px_-4px_rgba(255,122,47,0.5)]">₹70 +</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Recommended & Full Campus Menu -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-on-surface">Popular Across TIU</h2>
+          <span class="text-label-sm text-on-surface-variant tabular-nums">9 items</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+
+          <!-- Student Combo ₹99 -->
+          <article class="rounded-xl bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDX3XgzB6VTpwvpwOEipqSARC6RVVIx68aIcf-AUhhh6bpnwQT8LGjROXCKUXL-DCBs7h_bvr-BZh9y71eTJEeTL5gYfBKAS0d0GaUsPt-P517txZZpwzTys0aX8wHsKd0RFqhohQHFA-adk9HmvFHWeSmFu9n5g-tzjcGjkT6OBfdP0W17Z-XS0LuOU4qBZSAULfZcw9yTAFjhKtixmd6LeujGlJePLTDnBqoIYs-D2meFEFU18MWo1FPRUA" alt="Student Combo" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-stitch-original-src="639956f7ff8e40ed===../../images/food_student_combo.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-title text-title-md text-on-surface">Student Combo</h3>
+                <span class="font-headline text-title-md text-primary tabular-nums">₹99</span>
+              </div>
+              <p class="text-body-md text-on-surface-variant">Main Canteen • 8m prep • 4.9 ★</p>
+              <p class="text-label-sm text-on-surface-variant mt-1">Fried Rice + Samosa + Cold Coffee</p>
+            </div>
+            <button type="button" aria-label="Add Student Combo" class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </article>
+
+          <!-- Momos ₹80 -->
+          <article class="rounded-xl bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHds4NzP0i8MrqxeOaefZAXO2W1-SoyA_BRLTM3_IISKD8dDfmkqjNQHQ1YhZvZnCak6suwnE28o1Tm9IUsWW8oNQ4gVgDTPqtq01AA49nkfoU10y_9TiudOhz2iH5P8NyyUfBRnAsM9tT3s-4MFPsQkDFzwi--s22sN2WADJ5MC7PgIIoT2V-26N3vi6U6px-migS8r3QPXNqrDfMy663OIvNERvO2I1YbJE8qxZXWLu2Jw" alt="Steamed Chicken Momos" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-stitch-original-src="a44ae8ee9578d87d===../../images/food_momos.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-title text-title-md text-on-surface">Momos (6 pcs)</h3>
+                <span class="font-headline text-title-md text-primary tabular-nums">₹80</span>
+              </div>
+              <p class="text-body-md text-on-surface-variant">Main Canteen • 7m prep • 4.9 ★</p>
+              <p class="text-label-sm text-on-surface-variant mt-1">Steamed dumplings + fiery garlic dip</p>
+            </div>
+            <button type="button" aria-label="Add Momos" class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </article>
+
+          <!-- Chicken Fried Rice ₹90 -->
+          <article class="rounded-xl bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyEGtExFtXAOfdgTZJw3dXN26jvybE2FhSTu2-hOe8uvpUg1HezBKPI1kBRi5K-DAgYPB1Tz8419JA3Bpau7iJpaBgadRS25OhPG5Dv2lLlCZsFEnUPhFTJfs4xSv9q5i1YSfvJnngL0mntmXTRpn6PWvMvi2j3amo5E7Q6AEmyz2eUF_Qo_vw2yBf-EQAcaSAuJG5vvxbD-YSHNkRKhyNiAvOGUwKySVX1HBRd7uuEfb2Ybs1c5ch" alt="Chicken Fried Rice" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-stitch-original-src="2d77f9e555d9d550===../../images/food_fried_rice.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-title text-title-md text-on-surface">Chicken Fried Rice</h3>
+                <span class="font-headline text-title-md text-primary tabular-nums">₹90</span>
+              </div>
+              <p class="text-body-md text-on-surface-variant">DN-20 Cafe • 9m prep • 4.8 ★</p>
+              <p class="text-label-sm text-on-surface-variant mt-1">Wok-tossed basmati with chili oil</p>
+            </div>
+            <button type="button" aria-label="Add Chicken Fried Rice" class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </article>
+
+          <!-- Veg Fried Rice ₹70 -->
+          <article class="rounded-xl bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyEGtExFtXAOfdgTZJw3dXN26jvybE2FhSTu2-hOe8uvpUg1HezBKPI1kBRi5K-DAgYPB1Tz8419JA3Bpau7iJpaBgadRS25OhPG5Dv2lLlCZsFEnUPhFTJfs4xSv9q5i1YSfvJnngL0mntmXTRpn6PWvMvi2j3amo5E7Q6AEmyz2eUF_Qo_vw2yBf-EQAcaSAuJG5vvxbD-YSHNkRKhyNiAvOGUwKySVX1HBRd7uuEfb2Ybs1c5ch" alt="Veg Fried Rice" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-stitch-original-src="2d77f9e555d9d550===../../images/food_fried_rice.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-title text-title-md text-on-surface">Veg Fried Rice</h3>
+                <span class="font-headline text-title-md text-primary tabular-nums">₹70</span>
+              </div>
+              <p class="text-body-md text-on-surface-variant">DN-20 Cafe • 8m prep • 4.5 ★</p>
+              <p class="text-label-sm text-on-surface-variant mt-1">Crisp garden veggies &amp; scallions</p>
+            </div>
+            <button type="button" aria-label="Add Veg Fried Rice" class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </article>
+
+          <!-- Cold Coffee ₹60 -->
+          <article class="rounded-xl bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA91vQUDY42sNHBdkJ3PtivUp12O_TD47elsfAjXkvISVMQ4N3Zg9WgCE4hUx0D6XDe9-vjNSooJHDnsJ54V5ChXEW-YEBeY4u51WtAUAxXdVraVXRA0nREiyPc6vkfxPp58Ab9O9abIn2GDZuCEaeJNj5S0qaiGK7FHCNRUnvXBhJ7jeL6E_8P7PfHd3v9RFczA4sUTQDLYPPrt_rnMYPa8VZhegYHCkTa0bDdZExGklJ7EruFZ0cVeyk" alt="Cold Coffee" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-stitch-original-src="802e2c81b00c6e95===../../images/food_cold_coffee.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-title text-title-md text-on-surface">Cold Coffee</h3>
+                <span class="font-headline text-title-md text-primary tabular-nums">₹60</span>
+              </div>
+              <p class="text-body-md text-on-surface-variant">EM-4 Kiosk • 3m prep • 4.8 ★</p>
+              <p class="text-label-sm text-on-surface-variant mt-1">Chilled espresso blend with cream</p>
+            </div>
+            <button type="button" aria-label="Add Cold Coffee" class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </article>
+
+          <!-- Compact Quick-Grab Grid: Samosa ₹15, Veg Sandwich ₹45, Egg Roll ₹50 -->
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-sm flex flex-col justify-between gap-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6nD62gGulwZLmjwgqiYuuyIeTq4pptQ2Rienhb2Yk7oZ7Sb8TzaVKg9VmnughJSOnw8SzIug6dxaLIaUfcEewNvh0PEnF31QKXZFC4ppyVTR4CdlONE-CU74-Uf1GE1nOO1DPr8PIB-qNwXgTIFMAIqZBBBw6yCXV4T03wfvoJPswkzuJDf79mA8wfJaraMrtyM00nGvn82VL0IdZgMR-AC4OVn0Ecx7DYWxvU73QMBm7lY4c96TF_ZmcWew" alt="Samosa" class="w-full h-16 object-cover rounded-sm" data-stitch-original-src="9e1e418df93acfe4===../../images/food_samosa_platter.jpg">
+              <div>
+                <h3 class="font-title text-label-lg text-on-surface">Samosa</h3>
+                <p class="text-label-sm text-on-surface-variant">4m • 4.7 ★</p>
+              </div>
+              <div class="flex items-center justify-between mt-1">
+                <span class="font-headline text-title-md text-primary tabular-nums">₹15</span>
+                <button type="button" aria-label="Add Samosa" class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-sm flex flex-col justify-between gap-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDX3XgzB6VTpwvpwOEipqSARC6RVVIx68aIcf-AUhhh6bpnwQT8LGjROXCKUXL-DCBs7h_bvr-BZh9y71eTJEeTL5gYfBKAS0d0GaUsPt-P517txZZpwzTys0aX8wHsKd0RFqhohQHFA-adk9HmvFHWeSmFu9n5g-tzjcGjkT6OBfdP0W17Z-XS0LuOU4qBZSAULfZcw9yTAFjhKtixmd6LeujGlJePLTDnBqoIYs-D2meFEFU18MWo1FPRUA" alt="Veg Sandwich" class="w-full h-16 object-cover rounded-sm" data-stitch-original-src="639956f7ff8e40ed===../../images/food_student_combo.jpg">
+              <div>
+                <h3 class="font-title text-label-lg text-on-surface">Veg Sandwich</h3>
+                <p class="text-label-sm text-on-surface-variant">5m • 4.6 ★</p>
+              </div>
+              <div class="flex items-center justify-between mt-1">
+                <span class="font-headline text-title-md text-primary tabular-nums">₹45</span>
+                <button type="button" aria-label="Add Veg Sandwich" class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-sm flex flex-col justify-between gap-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4QicRxkYSoSNEgZEU40UHqQDvDKIJV9rbzNJXawVS456A02B6I-HiKRQD1IrVFQaxkKzjCcS_oF-DzdnHErS8_8Zv32MjaXD6-pdnLyYIEwsoSQKlJ9WUwI_AndFpwWDlatSqVkkuOdeyLaw_9iNuYEdGS6zQ7lUQbOpbZ8n9oTSVfDMZasvX-rj9MWK0omSAvV6qftcF_7lAO4yqTiC-eV9QWrAxxzVGXDltssoQauJ0_9ascJ6H4dbj" alt="Egg Roll" class="w-full h-16 object-cover rounded-sm" data-stitch-original-src="35e99fc084e10e4e===../../images/food_chicken_roll.jpg">
+              <div>
+                <h3 class="font-title text-label-lg text-on-surface">Egg Roll</h3>
+                <p class="text-label-sm text-on-surface-variant">6m • 4.7 ★</p>
+              </div>
+              <div class="flex items-center justify-between mt-1">
+                <span class="font-headline text-title-md text-primary tabular-nums">₹50</span>
+                <button type="button" aria-label="Add Egg Roll" class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Cart Summary Pill above Nav -->
+    <div class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[350px] z-30">
+      <a href="../qr-pickup/QrPickup.html" class="w-full px-gutter-lg py-3 rounded-full bg-primary-container text-on-primary-container flex items-center justify-between shadow-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-2 py-0.5 rounded-full bg-on-primary-container/15 font-headline text-label-sm tabular-nums">2 items</span>
+          <span class="font-label text-label-lg">Pickup in 6m • Main Canteen</span>
+        </div>
+        <span class="font-headline text-title-md tabular-nums">₹150 →</span>
+      </a>
+    </div>
+
+    <!-- Floating Glassmorphic Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-40 rounded-full bg-surface-container/90 backdrop-blur-xl border border-outline-variant px-2 py-2 flex items-center justify-between shadow-2xl">
+      <a href="../home-dashboard/HomeDashboard.html" class="inline-flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="text-label-sm">Home</span>
+      </a>
+      <a href="../food-ordering/FoodOrdering.html" aria-current="page" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container font-label">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant</span>
+        <span class="text-label-sm">Food</span>
+      </a>
+      <a href="../campus-network-map/CampusNetworkMap.html" class="inline-flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+        <span class="text-label-sm">Map</span>
+      </a>
+      <a href="../water-locator/WaterLocator.html" class="inline-flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">water_drop</span>
+        <span class="text-label-sm">Water</span>
+      </a>
+      <a href="#profile" class="inline-flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span class="text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

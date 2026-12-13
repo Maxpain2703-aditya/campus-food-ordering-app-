@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Rush Mode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0803c4e83b712e32===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB693',
+        'on-primary': '#561F00',
+        'primary-container': '#FF7A2F',
+        'on-primary-container': '#1A0800',
+        'secondary': '#7BD0FF',
+        'on-secondary': '#00354A',
+        'secondary-container': '#38BDF8',
+        'on-secondary-container': '#002333',
+        'tertiary': '#65D3FF',
+        'on-tertiary': '#003546',
+        'background': '#0F0D16',
+        'on-background': '#F2EEF8',
+        'surface': '#14121B',
+        'surface-dim': '#0F0D16',
+        'surface-bright': '#3B3842',
+        'surface-container-lowest': '#0F0D16',
+        'surface-container-low': '#1C1A24',
+        'surface-container': '#211E28',
+        'surface-container-high': '#2B2933',
+        'surface-container-highest': '#36333E',
+        'on-surface': '#F2EEF8',
+        'on-surface-variant': '#A8A4BA',
+        'outline': '#79758B',
+        'outline-variant': '#322F3D',
+        'success': '#34D399',
+        'on-success': '#00291B',
+        'warning': '#FBBF24',
+        'on-warning': '#2B1D00',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen">
+  <div class="max-w-[390px] mx-auto min-h-screen bg-surface pb-28 relative overflow-x-hidden">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="px-page-margin pt-5 pb-4 flex items-center justify-between gap-gutter-md">
+      <a href="../home-dashboard/HomeDashboard.html" aria-label="Back to Home" class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-highest">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="text-center">
+        <span class="font-headline text-title-lg text-on-surface block">Rush Mode</span>
+        <span class="text-label-sm text-primary">Smart Break Planner</span>
+      </div>
+      <span class="px-gutter-md py-1.5 rounded-full bg-primary-container text-on-primary-container font-headline text-label-lg tabular-nums">18m</span>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-section">
+
+      <!-- Urgency Hero Banner -->
+      <section class="rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">bolt</span>
+          <span class="text-label-lg text-primary">Break Window Active</span>
+        </div>
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance">You have 18 minutes before your next class</h1>
+        <p class="text-body-md text-on-surface-variant">Data Structures &amp; Algorithms • EM-4 Building, Room 302 at 11:00 AM</p>
+      </section>
+
+      <!-- Break Goals Selector -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-sm text-on-surface">What do you need to fit in?</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" aria-pressed="true" class="rounded-lg bg-surface-container-high border border-primary p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">restaurant</span>
+            <div>
+              <span class="font-title text-label-lg text-on-surface block">Order Food</span>
+              <span class="text-label-sm text-on-surface-variant">5m express</span>
+            </div>
+          </button>
+
+          <button type="button" aria-pressed="true" class="rounded-lg bg-surface-container-high border border-secondary p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">water_drop</span>
+            <div>
+              <span class="font-title text-label-lg text-on-surface block">Refill Water</span>
+              <span class="text-label-sm text-on-surface-variant">2m on route</span>
+            </div>
+          </button>
+
+          <button type="button" aria-pressed="false" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">qr_code_scanner</span>
+            <div>
+              <span class="font-title text-label-lg text-on-surface block">Collect Order</span>
+              <span class="text-label-sm text-on-surface-variant">Shelf B</span>
+            </div>
+          </button>
+
+          <button type="button" aria-pressed="true" class="rounded-lg bg-surface-container-high border border-primary p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">directions_walk</span>
+            <div>
+              <span class="font-title text-label-lg text-on-surface block">Switch Building</span>
+              <span class="text-label-sm text-on-surface-variant">Main → EM-4</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Recommended Break Plan Timeline -->
+      <section class="rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface">Recommended Break Plan</h2>
+            <p class="text-body-md text-on-surface-variant">12m total • 6m safe buffer</p>
+          </div>
+          <span class="px-gutter-md py-1 rounded-full bg-surface-container-high text-success text-label-sm">On Time</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-lg tabular-nums flex-shrink-0">1</div>
+            <div class="flex-1 flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">Express Food Prep</h3>
+                <p class="text-body-md text-on-surface-variant">Egg Roll at Main Canteen</p>
+              </div>
+              <span class="font-mono text-mono-md text-primary tabular-nums">5m</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface border border-outline-variant flex items-center justify-center font-headline text-label-lg tabular-nums flex-shrink-0">2</div>
+            <div class="flex-1 flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">QR Shelf Pickup</h3>
+                <p class="text-body-md text-on-surface-variant">Express Shelf B • Zero queue</p>
+              </div>
+              <span class="font-mono text-mono-md text-primary tabular-nums">1m</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface border border-outline-variant flex items-center justify-center font-headline text-label-lg tabular-nums flex-shrink-0">3</div>
+            <div class="flex-1 flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">Walk to EM-4 Building</h3>
+                <p class="text-body-md text-on-surface-variant">Covered skywalk shortcut</p>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">4m</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline text-label-lg tabular-nums flex-shrink-0">4</div>
+            <div class="flex-1 flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">Refill Water</h3>
+                <p class="text-body-md text-on-surface-variant">EM-4 Floor 2 near Lab 204</p>
+              </div>
+              <span class="font-mono text-mono-md text-secondary tabular-nums">2m</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-8 h-8 rounded-full bg-surface-container-high text-success border border-outline-variant flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+            </div>
+            <div class="flex-1 flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-md text-success">Safe Return-to-Class Buffer</h3>
+                <p class="text-body-md text-on-surface-variant">Arrive at Room 302 by 10:54 AM</p>
+              </div>
+              <span class="font-mono text-mono-md text-success tabular-nums">6m</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Primary CTA Dock -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[350px] z-40">
+      <a href="../qr-pickup/QrPickup.html" class="w-full py-3.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg flex items-center justify-center gap-gutter-sm shadow-2xl hover:brightness-110">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+        <span>Activate Break Plan (₹50)</span>
+      </a>
+    </div>
+
+  </div>
+
+
+</body></html>

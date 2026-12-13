@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Campus Network Map</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0803c4e83b712e32===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB693',
+        'on-primary': '#561F00',
+        'primary-container': '#FF7A2F',
+        'on-primary-container': '#1A0800',
+        'secondary': '#7BD0FF',
+        'on-secondary': '#00354A',
+        'secondary-container': '#38BDF8',
+        'on-secondary-container': '#002333',
+        'tertiary': '#65D3FF',
+        'on-tertiary': '#003546',
+        'background': '#0F0D16',
+        'on-background': '#F2EEF8',
+        'surface': '#14121B',
+        'surface-dim': '#0F0D16',
+        'surface-bright': '#3B3842',
+        'surface-container-lowest': '#0F0D16',
+        'surface-container-low': '#1C1A24',
+        'surface-container': '#211E28',
+        'surface-container-high': '#2B2933',
+        'surface-container-highest': '#36333E',
+        'on-surface': '#F2EEF8',
+        'on-surface-variant': '#A8A4BA',
+        'outline': '#79758B',
+        'outline-variant': '#322F3D',
+        'success': '#34D399',
+        'on-success': '#00291B',
+        'warning': '#FBBF24',
+        'on-warning': '#2B1D00',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen">
+  <div class="max-w-[390px] mx-auto min-h-screen bg-surface pb-28 relative overflow-x-hidden">
+
+    <!-- Top Header Shell -->
+    <header class="px-page-margin pt-5 pb-4 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLaArqMdf1UrTobZosZ6WrkiuJtfOeToetkTDVFn3DiZLEI1R7cN4S4FQfM30tDoo2lywSi9i5nKiPtQocaMkA9hyi3daSijoNUblOXt81wc7egSnoccJhwThNrvb1G6lV0KIObKP9Qw6_aj43SIcqCnsJzS6L1jl6oZ9HGJhQrruHrfCYDkZGALTL_2AcqxxakXX8F2HHdnNMqVZliVf6WbvFrtC1VnflV3G8q0iO389fXdwOz01P" alt="NEXORA logo" class="w-9 h-9 rounded-md object-cover border border-outline-variant" data-stitch-original-src="f2ac1ca30fe4ce12===../../images/nexora_logo_v2.jpg">
+        <div>
+          <span class="font-headline text-title-lg tracking-tight text-on-surface block leading-none">NEXORA</span>
+          <span class="text-label-sm text-on-surface-variant">TIU Smart Campus</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface">
+          <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">location_on</span>
+          <span class="text-label-sm">Main Campus</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBN8wvFvppCipHieaoc1FJwVUB4v8mgMxVARZ2Ipbe5yln_k__RC3N_dDrFfaIeqRzXQs8dcBRLK7JWEAB9gMh6HwftrfOiYEpvUgDQ9H3A4SM5oqy8jRG9PkPYjPPeSlfpJODMWEjVv-yNYgmNOo7yaRv3ukEOp66uG1srf9wiO_nGhr-erX67F5ccppfbIb9LifOr8FlmT40O2b3KiE7ByuMk9YisDSeH8o7i_MhGZzNZnClJ" alt="Aditya" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="62d20ed4cb572b66===../../images/avatar_aditya.jpg">
+      </div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-7 relative">
+      <!-- Subtle Dual Atmosphere -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-10 -left-10 w-52 h-52 rounded-full opacity-15" style="background: radial-gradient(circle, #FF7A2F 0%, transparent 70%);"></div>
+
+      <section class="flex flex-col gap-1.5 pt-1 relative z-10">
+        <p class="text-label-lg text-primary tracking-wide">Techno India University</p>
+        <h1 class="font-headline text-display-lg-mobile text-on-surface tracking-tight">Campus Neural Map</h1>
+        <p class="text-body-md text-on-surface-variant">6 interconnected TIU locations • Live walk &amp; service telemetry</p>
+      </section>
+
+      <!-- Futuristic Orbital Mind-Map / Network Visualization -->
+      <section class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-md relative overflow-hidden shadow-[0_24px_48px_-14px_rgba(0,0,0,0.8)] z-10">
+        <svg viewBox="0 0 340 280" class="w-full h-68" role="img" aria-label="Techno India University campus network graph">
+          <!-- Orbital Rings -->
+          <circle cx="170" cy="130" r="64" fill="none" stroke="#2B2933" stroke-width="1" stroke-dasharray="3 5"></circle>
+          <circle cx="170" cy="130" r="112" fill="none" stroke="#211E28" stroke-width="1"></circle>
+
+          <!-- Connection Edges -->
+          <line x1="170" y1="130" x2="72" y2="56" stroke="#38BDF8" stroke-width="2" opacity="0.85"></line>
+          <line x1="170" y1="130" x2="268" y2="56" stroke="#FF7A2F" stroke-width="2" opacity="0.85"></line>
+          <line x1="170" y1="130" x2="275" y2="170" stroke="#38BDF8" stroke-width="2" opacity="0.7"></line>
+          <line x1="170" y1="130" x2="70" y2="228" stroke="#79758B" stroke-width="1.5" stroke-dasharray="4 4"></line>
+          <line x1="170" y1="130" x2="258" y2="232" stroke="#79758B" stroke-width="1.5" stroke-dasharray="4 4"></line>
+
+          <!-- Edge Labels -->
+          <text x="112" y="84" fill="#7BD0FF" font-size="9" font-family="Red Hat Mono">4m walk</text>
+          <text x="210" y="84" fill="#FFB693" font-size="9" font-family="Red Hat Mono">6m walk</text>
+          <text x="216" y="160" fill="#7BD0FF" font-size="9" font-family="Red Hat Mono">9m walk</text>
+
+          <!-- Central Hub: Main Campus -->
+          <circle cx="170" cy="130" r="42" fill="#FF7A2F" opacity="0.12"></circle>
+          <circle cx="170" cy="130" r="34" fill="#211E28" stroke="#FF7A2F" stroke-width="2.5"></circle>
+          <text x="170" y="127" fill="#F2EEF8" font-size="11" font-weight="700" text-anchor="middle" font-family="Space Grotesk">MAIN</text>
+          <text x="170" y="141" fill="#FFB693" font-size="9" text-anchor="middle" font-family="Plus Jakarta Sans">CAMPUS</text>
+
+          <!-- EM-4 Building -->
+          <circle cx="72" cy="56" r="29" fill="#38BDF8" opacity="0.12"></circle>
+          <circle cx="72" cy="56" r="24" fill="#211E28" stroke="#38BDF8" stroke-width="2"></circle>
+          <text x="72" y="59" fill="#F2EEF8" font-size="10" font-weight="700" text-anchor="middle" font-family="Space Grotesk">EM-4</text>
+
+          <!-- DN-20 Building -->
+          <circle cx="268" cy="56" r="29" fill="#FF7A2F" opacity="0.12"></circle>
+          <circle cx="268" cy="56" r="24" fill="#211E28" stroke="#FF7A2F" stroke-width="2"></circle>
+          <text x="268" y="59" fill="#F2EEF8" font-size="10" font-weight="700" text-anchor="middle" font-family="Space Grotesk">DN-20</text>
+
+          <!-- Godrej Genesis -->
+          <circle cx="275" cy="170" r="24" fill="#211E28" stroke="#38BDF8" stroke-width="1.5"></circle>
+          <text x="275" y="167" fill="#F2EEF8" font-size="8.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk">GODREJ</text>
+          <text x="275" y="178" fill="#A8A4BA" font-size="8" text-anchor="middle" font-family="Plus Jakarta Sans">GENESIS</text>
+
+          <!-- Joka Residential (Future) -->
+          <circle cx="70" cy="228" r="22" fill="#1C1A24" stroke="#79758B" stroke-width="1.5" stroke-dasharray="3 3"></circle>
+          <text x="70" y="226" fill="#A8A4BA" font-size="9" font-weight="600" text-anchor="middle" font-family="Space Grotesk">JOKA</text>
+          <text x="70" y="237" fill="#79758B" font-size="7.5" text-anchor="middle" font-family="Plus Jakarta Sans">SOON</text>
+
+          <!-- Chingrighata (Future) -->
+          <circle cx="258" cy="232" r="22" fill="#1C1A24" stroke="#79758B" stroke-width="1.5" stroke-dasharray="3 3"></circle>
+          <text x="258" y="230" fill="#A8A4BA" font-size="8" font-weight="600" text-anchor="middle" font-family="Space Grotesk">CHINGRI</text>
+          <text x="258" y="241" fill="#79758B" font-size="7.5" text-anchor="middle" font-family="Plus Jakarta Sans">SOON</text>
+        </svg>
+
+        <!-- Floating Legend Strip -->
+        <div class="mt-2 pt-2 border-t border-outline-variant flex items-center justify-between text-label-sm px-2">
+          <span class="inline-flex items-center gap-1.5 text-primary"><span class="w-2 h-2 rounded-full bg-primary-container"></span>Active Food Hub</span>
+          <span class="inline-flex items-center gap-1.5 text-secondary"><span class="w-2 h-2 rounded-full bg-secondary-container"></span>Hydration Route</span>
+          <span class="inline-flex items-center gap-1.5 text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-outline"></span>Future</span>
+        </div>
+      </section>
+
+      <!-- Campus Nodes Directory -->
+      <section class="flex flex-col gap-gutter-md relative z-10">
+        <h2 class="font-headline text-headline-sm text-on-surface">TIU Campus Nodes</h2>
+
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <div class="rounded-xl bg-surface-container border border-primary/40 p-gutter-lg flex items-center justify-between shadow-lg">
+            <div>
+              <div class="flex items-center gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface">Main Campus</h3>
+                <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-success text-label-sm">You are here</span>
+              </div>
+              <p class="text-body-md text-on-surface-variant mt-0.5">3 Canteens • 6 Water Dispensers</p>
+            </div>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">my_location</span>
+          </div>
+
+          <div class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">EM-4 Building</h3>
+              <p class="text-body-md text-on-surface-variant mt-0.5">1 Kiosk • 4 Water Dispensers</p>
+            </div>
+            <span class="text-label-lg text-primary tabular-nums">4m walk</span>
+          </div>
+
+          <div class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">DN-20 Building</h3>
+              <p class="text-body-md text-on-surface-variant mt-0.5">1 Cafe • 3 Water Dispensers</p>
+            </div>
+            <span class="text-label-lg text-primary tabular-nums">6m walk</span>
+          </div>
+
+          <div class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">Godrej Genesis</h3>
+              <p class="text-body-md text-on-surface-variant mt-0.5">Smart Pickup Point • 2 Dispensers</p>
+            </div>
+            <span class="text-label-lg text-secondary tabular-nums">9m walk</span>
+          </div>
+
+          <div class="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface-variant">Joka Residential Campus</h3>
+              <p class="text-body-md text-on-surface-variant mt-0.5">Hostel Canteen &amp; Water Grid</p>
+            </div>
+            <span class="px-gutter-md py-1 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm">Future</span>
+          </div>
+
+          <div class="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface-variant">Chingrighata Campus</h3>
+              <p class="text-body-md text-on-surface-variant mt-0.5">Satellite Hub Expansion</p>
+            </div>
+            <span class="px-gutter-md py-1 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm">Future</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Glassmorphic Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-40 rounded-full bg-surface-container/90 backdrop-blur-xl border border-outline-variant px-2 py-2 flex items-center justify-between shadow-2xl">
+      <a href="../home-dashboard/HomeDashboard.html" class="inline-flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="text-label-sm">Home</span>
+      </a>
+      <a href="../food-ordering/FoodOrdering.html" class="inline-flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant</span>
+        <span class="text-label-sm">Food</span>
+      </a>
+      <a href="../campus-network-map/CampusNetworkMap.html" aria-current="page" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container font-label">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">hub</span>
+        <span class="text-label-sm">Map</span>
+      </a>
+      <a href="../water-locator/WaterLocator.html" class="inline-flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">water_drop</span>
+        <span class="text-label-sm">Water</span>
+      </a>
+      <a href="#profile" class="inline-flex flex-col items-center justify-center px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span class="text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
